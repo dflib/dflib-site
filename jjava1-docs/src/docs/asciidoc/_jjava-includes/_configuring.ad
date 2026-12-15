@@ -75,6 +75,12 @@ running the kernel.
 
 |`JJAVA_LOAD_EXTENSIONS` |`"1"` |Option that controls link:#jupyter-aware-java-libs[autoloading Kernel extensions feature].
 If you do not want third-party libraries to load anything implicitly you could turn it off by `export JJAVA_LOAD_EXTENSIONS=0`
+
+|`JJAVA_STACK_TRACE_CELL_LOCATIONS` |`"0"` |Option that makes stack traces of exceptions refer to notebook cells. By
+default, a stack frame of code from a cell shows the JShell snippet ID and the line within the snippet, e.g.
+`at .average(#2:4)`. With `export JJAVA_STACK_TRACE_CELL_LOCATIONS=1`, it shows the cell's execution count and the line
+within the cell instead, e.g. `at .average([1]:6)` for line 6 of the cell `In [1]`. Code that is not a cell's own code,
+such as the code that `%%time`, `%load` or `eval()` evaluate, keeps the snippet IDs.
 |===
 
 [#simple-glob-syntax]

@@ -885,6 +885,15 @@ running the kernel.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Option that controls <a href="#jupyter-aware-java-libs">autoloading Kernel extensions feature</a>.
 If you do not want third-party libraries to load anything implicitly you could turn it off by <code>export JJAVA_LOAD_EXTENSIONS=0</code></p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JJAVA_STACK_TRACE_CELL_LOCATIONS</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>"0"</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option that makes stack traces of exceptions refer to notebook cells. By
+default, a stack frame of code from a cell shows the JShell snippet ID and the line within the snippet, e.g.
+<code>at .average(#2:4)</code>. With <code>export JJAVA_STACK_TRACE_CELL_LOCATIONS=1</code>, it shows the cell&#8217;s execution count and the line
+within the cell instead, e.g. <code>at .average([1]:6)</code> for line 6 of the cell <code>In [1]</code>. Code that is not a cell&#8217;s own code,
+such as the code that <code>%%time</code>, <code>%load</code> or <code>eval()</code> evaluate, keeps the snippet IDs.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1338,7 +1347,7 @@ following command manually to enable this configuration:</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-12-31 20:54:01 -0500
+Last updated 2026-12-15 08:41:53 UTC
 </div>
 </div>
 <link media="all" rel="stylesheet" href="../../../css/style_v2.min.css" />
